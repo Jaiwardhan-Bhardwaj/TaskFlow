@@ -13,7 +13,7 @@ async function HandleUserSignup(req, res) {
             password: hashedPassword,
             email: body.email
         })
-        return res.status(201).redirect('http://localhost:5173/Login');
+        return res.status(201).redirect('https://taskflow-frontend-48j0.onrender.com/Login');
     }
     catch (err) {
         return res.status(500).json({
