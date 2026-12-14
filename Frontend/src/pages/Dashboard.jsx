@@ -2,7 +2,7 @@ import React from "react";
 import NavbarLogin from "../components/NavbarLogin";
 import { useState } from "react";
 import { useEffect } from "react";
-import { Navigate, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { BsListTask } from "react-icons/bs";
 import { IoCheckbox } from "react-icons/io5";
 import { FaClock } from "react-icons/fa";
@@ -12,6 +12,7 @@ import { MdDelete } from "react-icons/md";
 
 import Infobox from "../components/Infobox";
 const Dashboard = () => {
+  const navigate = useNavigate();
   const [filter, setFilter] = useState("All");
   const [dueDate, setDueDate] = useState();
   const [search, setSearch] = useState("");
@@ -36,10 +37,13 @@ const Dashboard = () => {
   let CountCompleted = tasks.filter((task) => task.completed === true).length;
 
   async function HandleEditTask(id) {
-    const response = await fetch(`https://taskflow-backend-3eeo.onrender.com/task/${id}`, {
-      method: "PATCH",
-      credentials: "include",
-    });
+    const response = await fetch(
+      `https://taskflow-backend-3eeo.onrender.com/task/${id}`,
+      {
+        method: "PATCH",
+        credentials: "include",
+      },
+    );
 
     const task = await response.json();
 
@@ -56,40 +60,50 @@ const Dashboard = () => {
   }
 
   async function HandleDeleteTask(id) {
-    setAreTasksEdit(!areTasksEdit);
-    const response = await fetch(`https://taskflow-backend-3eeo.onrender.com/task/${id}`, {
-      method: "DELETE",
-      credentials: "include",
-    });
+    const response = await fetch(
+      `https://taskflow-backend-3eeo.onrender.com/task/${id}`,
+      {
+        method: "DELETE",
+        credentials: "include",
+      },
+    );
     if (task.completed === true) CountCompleted -= 1;
+    setAreTasksEdit(!areTasksEdit);
   }
 
   async function HandleCheckbox(id) {
-    setAreTasksEdit(!areTasksEdit);
-    const response = await fetch(`https://taskflow-backend-3eeo.onrender.com/task/checkbox/${id}`, {
-      method: "PATCH",
-      credentials: "include",
-    });
+    const response = await fetch(
+      `https://taskflow-backend-3eeo.onrender.com/task/checkbox/${id}`,
+      {
+        method: "PATCH",
+        credentials: "include",
+      },
+    );
     const task = await response.json();
     if (task.completed == true) CountCompleted += 1;
     else CountCompleted -= 1;
+    setAreTasksEdit(!areTasksEdit);
+
   }
 
   async function HandleCreateTask() {
-    const response = await fetch("https://taskflow-backend-3eeo.onrender.com/task", {
-      method: "POST",
-      credentials: "include",
-      headers: {
-        "Content-Type": "application/json",
+    const response = await fetch(
+      "https://taskflow-backend-3eeo.onrender.com/task",
+      {
+        method: "POST",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          title: taskname,
+          description: taskDescription,
+          completed: isCompleted,
+          priority: priority,
+          dueDate: dueDate,
+        }),
       },
-      body: JSON.stringify({
-        title: taskname,
-        description: taskDescription,
-        completed: isCompleted,
-        priority: priority,
-        dueDate: dueDate,
-      }),
-    });
+    );
 
     setTaskname("");
     setDueDate("");
@@ -111,12 +125,15 @@ const Dashboard = () => {
   }
 
   async function HandleFetchTasks() {
-    const response = await fetch("https://taskflow-backend-3eeo.onrender.com/task/alltasks", {
-      credentials: "include",
-    });
+    const response = await fetch(
+      "https://taskflow-backend-3eeo.onrender.com/task/alltasks",
+      {
+        credentials: "include",
+      },
+    );
 
     if (response.status === 401) {
-      Navigate("/Login");
+      navigate("/Login");
       return;
     }
 
@@ -138,9 +155,12 @@ const Dashboard = () => {
   }
   useEffect(() => {
     async function fetchUser() {
-      const response = await fetch("https://taskflow-backend-3eeo.onrender.com/user", {
-        credentials: "include",
-      });
+      const response = await fetch(
+        "https://taskflow-backend-3eeo.onrender.com/user",
+        {
+          credentials: "include",
+        },
+      );
       const fetchedUser = await response.json();
       setUser(fetchedUser);
     }
