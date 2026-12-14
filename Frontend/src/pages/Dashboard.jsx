@@ -36,7 +36,7 @@ const Dashboard = () => {
   let CountCompleted = tasks.filter((task) => task.completed === true).length;
 
   async function HandleEditTask(id) {
-    const response = await fetch(`http://localhost:8002/task/${id}`, {
+    const response = await fetch(`https://taskflow-backend-3eeo.onrender.com/task/${id}`, {
       method: "PATCH",
       credentials: "include",
     });
@@ -57,7 +57,7 @@ const Dashboard = () => {
 
   async function HandleDeleteTask(id) {
     setAreTasksEdit(!areTasksEdit);
-    const response = await fetch(`http://localhost:8002/task/${id}`, {
+    const response = await fetch(`https://taskflow-backend-3eeo.onrender.com/task/${id}`, {
       method: "DELETE",
       credentials: "include",
     });
@@ -66,7 +66,7 @@ const Dashboard = () => {
 
   async function HandleCheckbox(id) {
     setAreTasksEdit(!areTasksEdit);
-    const response = await fetch(`http://localhost:8002/task/checkbox/${id}`, {
+    const response = await fetch(`https://taskflow-backend-3eeo.onrender.com/task/checkbox/${id}`, {
       method: "PATCH",
       credentials: "include",
     });
@@ -76,7 +76,7 @@ const Dashboard = () => {
   }
 
   async function HandleCreateTask() {
-    const response = await fetch("http://localhost:8002/task", {
+    const response = await fetch("https://taskflow-backend-3eeo.onrender.com/task", {
       method: "POST",
       credentials: "include",
       headers: {
@@ -100,7 +100,7 @@ const Dashboard = () => {
 
   async function HandleSearch() {
     const response = await fetch(
-      `http://localhost:8002/task/search?title=${encodeURIComponent(search)}`,
+      `https://taskflow-backend-3eeo.onrender.com/task/search?title=${encodeURIComponent(search)}`,
       {
         method: "GET",
         credentials: "include",
@@ -111,7 +111,7 @@ const Dashboard = () => {
   }
 
   async function HandleFetchTasks() {
-    const response = await fetch("http://localhost:8002/task/alltasks", {
+    const response = await fetch("https://taskflow-backend-3eeo.onrender.com/task/alltasks", {
       credentials: "include",
     });
 
@@ -138,7 +138,7 @@ const Dashboard = () => {
   }
   useEffect(() => {
     async function fetchUser() {
-      const response = await fetch("http://localhost:8002/user", {
+      const response = await fetch("https://taskflow-backend-3eeo.onrender.com/user", {
         credentials: "include",
       });
       const fetchedUser = await response.json();
