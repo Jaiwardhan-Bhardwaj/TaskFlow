@@ -159,7 +159,7 @@ const Dashboard = () => {
         <h1 className="font-bold text-xl md:text-4xl mb-10">
           Hello, {user.fullname}! Manage your tasks.
         </h1>
-        <div className="grid grid-cols-2 gap-5 justify-between md:flex  md:gap-30 ">
+        <div className="grid grid-cols-2 gap-5 justify-between md:flex  md:gap-20 ">
           <Infobox
             Icon={BsListTask}
             Iconcolor="purple"
@@ -281,7 +281,7 @@ const Dashboard = () => {
             <input
               type="text"
               value={search}
-              className="border-2 rounded-xl mr-1 p-4 text-xl  md:text-2xl md:w-[90%] md:h-20 bg-white "
+              className="border-2 rounded-xl mr-1 p-4 text-[18px] w-[95%] md:text-2xl md:w-[90%] md:h-20 bg-white "
               placeholder="Search your task here"
               onChange={(e) => {
                 setSearch(e.target.value);

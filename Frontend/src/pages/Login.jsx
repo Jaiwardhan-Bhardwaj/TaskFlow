@@ -33,8 +33,8 @@ const Login = () => {
     <div className="bg-[#F5F3FF]  w-full  min-h-200   pt-5">
       <Navbar/>
       <div className="my-5  w-[80%] md:w-150 md:h-120 md:p-10  md:text-2xl mx-auto  rounded-2xl p-5  bg-white">
-        <h1 className="font-bold md:text-5xl">Welcome Back!</h1>
-        <h1 className="md:text-2xl my-3 text-gray-500">
+        <h1 className="font-bold text-2xl md:text-5xl">Welcome Back!</h1>
+        <h1 className="md:text-2xl text-xs my-3 text-gray-500">
           Log in to see your tasks.
         </h1>
 

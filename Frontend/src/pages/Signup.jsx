@@ -8,7 +8,7 @@ const Signup = ({ err }) => {
      <Navbar />
       <div className="my-5  w-[80%] md:w-150 md:h-140 md:p-10  md:text-2xl mx-auto  rounded-2xl p-5  bg-white">
         <h1 className="font-bold md:text-5xl text-2xl">Create your account</h1>
-        <p className="md:text-2xl text-xl my-3 text-gray-500">
+        <p className="md:text-2xl text-xs my-3 text-gray-500">
           Start organizing your day with TaskFlow.
         </p>
         {err && <p style={{ color: "red" }}>{err}</p>}
@@ -56,7 +56,7 @@ const Signup = ({ err }) => {
             Create account
           </button>
         </form>
-        <p className="text-gray-700  text-2sm flex justify-center items-center   gap-2 p-5">
+        <p className="text-gray-700  text-2sm flex justify-center items-center   gap-2 ">
           <p>Already have an account?</p> 
           <Link to='/login' className="text-[#5c3eee] font-bold ">Log in</Link>
         </p>

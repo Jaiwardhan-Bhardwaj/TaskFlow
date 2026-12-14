@@ -14,7 +14,7 @@ import { IoPerson } from "react-icons/io5";
 import { Link } from "react-router-dom";
 const Home = () => {
   return (
-    <div className="bg-[#F5F3FF] py-5 w-full  min-h-250  ">
+    <div className="bg-[#F5F3FF] py-5 w-full  min-h-200  ">
       <Navbar />
       <div className="flex justify-between  ">
         <div className="ml-5  w-[50%] text-xs md:text-xl md:ml-10">
@@ -29,16 +29,16 @@ const Home = () => {
             <h4 className="text-xs md:text-2xl ">
               Organize your daily tasks, track your progress,
               <br /> and get things done with TaskFlow.
-            </h4> 
+            </h4>
           </div>
-          <div className="flex  mt-10  gap-20 md:gap-50 ">
+          <div className="relative z-10 flex  mt-10  gap-20 md:gap-50 ">
             <Link
               to="/Signup"
-              className="flex justify-center items-center  font-bold p-5  py-0.5 gap-2  text-[8px] md:text-xl md:h-20 rounded-2xl text-white bg-[#5c3eee]"
+              className="flex justify-center items-center  font-bold p-5  py-0.5 gap-2  text-xs md:text-xl md:h-20 rounded-2xl text-white bg-[#5c3eee]"
             >
-              <MdOutlineSupervisorAccount className="text-xl md:text-5xl" />
+              <MdOutlineSupervisorAccount className="text-2xl md:text-4xl" />
               <p className="">Create Your Account</p>
-              <IoIosArrowRoundForward className="text-xl md:text-5xl" />
+              <IoIosArrowRoundForward className="text-2xl md:text-4xl" />
             </Link>
             <Link
               to="/login"
@@ -48,7 +48,7 @@ const Home = () => {
             </Link>
           </div>
         </div>
-        <div className="mx-auto mt-5">
+        <div className=" mt-5">
           <img src={hero} alt="Img" className="h-50 md:h-120  md:w-100" />
         </div>
       </div>
@@ -57,7 +57,9 @@ const Home = () => {
         <p className="inline-block font-bold p-2 mt-5  bg-purple-100 rounded-2xl  text-[#5c3eee]">
           Why TaskFlow?
         </p>
-        <p className="font-bold text-xl my-5 md:text-5xl">Simple. Useful. Effective</p>
+        <p className="font-bold text-xl my-5 md:text-5xl">
+          Simple. Useful. Effective
+        </p>
         <p className="  ">
           Everything you need to manage your tasks efficiently.
         </p>
