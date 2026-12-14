@@ -13,7 +13,7 @@ async function HandleUserSignup(req, res) {
             password: hashedPassword,
             email: body.email
         })
-        return res.status(201).redirect('http://localhost:5173/Login');
+        return res.status(201).redirect('https://taskflow-frontend-48j0.onrender.com/Login');
     }
     catch (err) {
         return res.status(500).json({
@@ -38,7 +38,10 @@ async function HandleUserLogin(req, res) {
 
     if (isMatch) {
         const token = jwt.sign({ email: body.email }, process.env.JWT_SECRET)
-            res.cookie("token", token)
+            res.cookie("token", token, {
+              httpOnly: true,
+              secure: true,        
+              sameSite: "none"})
             
         return res.status(200).json({
             success: true,
@@ -57,7 +60,7 @@ async function HandleGetUser(req, res) {
     return res.status(200).json(user) 
   
 }async function HandleUserLogout(req, res) {
-            res.cookie("token", "")
+            res.clearCookie("token", { httpOnly: true, secure: true, sameSite: "none" });
  
 
     return res.status(200).json({MSG:"SUCCESS"}) 

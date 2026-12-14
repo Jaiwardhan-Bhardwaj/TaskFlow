@@ -12,7 +12,7 @@ const Signup = ({ err }) => {
           Start organizing your day with TaskFlow.
         </p>
         {err && <p style={{ color: "red" }}>{err}</p>}
-        <form action="http://localhost:8002/Signup" method="POST">
+        <form action="https://taskflow-backend-3eeo.onrender.com/Signup" method="POST">
           <label htmlFor="fullname" className="font-medium  mr-auto">
             Name 
           </label>

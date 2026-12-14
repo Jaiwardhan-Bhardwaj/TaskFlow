@@ -43,7 +43,7 @@ async function HandleFetchTask(req, res) {
     const user = await User.findOne({ email: req.user.email })
     const tasks = await Task.find({ user: user })
     return res.status(200).json(tasks)
-    return res.redirect('http://localhost:5173/Dashboard')
+    return res.redirect('https://taskflow-frontend-48j0.onrender.com/Dashboard')
 }
 
 
