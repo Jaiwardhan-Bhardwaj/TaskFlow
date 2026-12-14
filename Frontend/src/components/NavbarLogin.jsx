@@ -5,7 +5,7 @@ import { IoCheckbox } from "react-icons/io5";
 const NavbarLogin = () => {
   const navigate = useNavigate();
   async function HandleLogout() {
-    const response = await fetch("http://localhost:8002/Logout", {
+    const response = await fetch("https://taskflow-backend-3eeo.onrender.com/Logout", {
       method: "POST",
       credentials: "include",
     });
