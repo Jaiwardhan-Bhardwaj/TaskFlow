@@ -67,6 +67,7 @@ const Dashboard = () => {
         credentials: "include",
       },
     );
+    let task=await response.json();
     if (task.completed === true) CountCompleted -= 1;
     setAreTasksEdit(!areTasksEdit);
   }
