@@ -8,7 +8,7 @@ const cookieParser = require('cookie-parser');
 
 const cors = require("cors");
 app.use(cors({
-    origin: "https://taskflow-frontend-48j0.onrender.com/",
+    origin: "https://taskflow-frontend-48j0.onrender.com",
     credentials: true
 }));
 
